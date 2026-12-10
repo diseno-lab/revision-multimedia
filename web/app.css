@@ -40,3 +40,30 @@ label,.quality-items b,.thread p,.comment-thread p,.review-tabs button,.project-
 .local-control,.milestone-bar,.drive-help{display:none!important}
 .media-notice:empty{display:none}
 #timeline-mode:empty{display:none}
+
+/* Reproductor propio con una sola línea de tiempo · 2026-12-10 */
+.player-shell{display:flex;flex-direction:column}
+.player-shell .media-container{border-radius:12px 12px 0 0;border-bottom:0}
+.player-shell .timeline-wrap{margin-top:0;border-radius:0 0 12px 12px;padding:10px 14px 12px}
+.player-shell.native .media-container video{cursor:pointer}
+.player-bar{display:flex;align-items:center;gap:12px}
+.pp{flex:none;width:42px;height:42px;min-width:0;padding:0;border-radius:50%;border:0;background:var(--cyan);color:#03131c;display:grid;place-items:center;cursor:pointer}
+.pp:hover{filter:brightness(1.1)}
+.pp:focus-visible,.pbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.clock{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock #playback-time{color:#e8f3ff;font-weight:600}
+.clock .duration-button{border:0;padding:0;font-size:12px;color:var(--muted)}
+.clock .duration-button:not(:disabled){color:var(--cyan);text-decoration:underline dotted}
+.player-bar .timeline-track{flex:1;margin:0;min-width:120px}
+.pbtn{flex:none;width:36px;height:36px;min-width:0;padding:0;border-radius:8px;border:1px solid var(--line);background:transparent;color:#e8f3ff;display:grid;place-items:center;cursor:pointer}
+.pbtn:hover{border-color:var(--cyan)}
+.player-shell:not(.native) .pp,.player-shell:not(.native) .pbtn{display:none}
+#seek{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(to right,var(--cyan) var(--p,0%),rgba(255,255,255,.16) var(--p,0%));cursor:pointer;top:34px}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--cyan)}
+#seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--cyan)}
+#seek::-moz-range-progress{background:var(--cyan);height:6px;border-radius:999px}
+.player-shell .timeline-legend{margin-top:6px}
+.player-shell:fullscreen{background:#000;padding:12px;justify-content:center}
+.player-shell:fullscreen .media-container{flex:1;height:auto;border:0}
+.player-shell:fullscreen .timeline-wrap{border:0}
+@media (max-width:640px){.player-bar{flex-wrap:wrap}.player-bar .timeline-track{order:5;flex-basis:100%}}

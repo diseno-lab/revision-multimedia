@@ -76,3 +76,10 @@ Para el servidor local falta copiar la clave a .env (opcional).
 Incidente: Carlo comentó en el proyecto de prueba de Claude justo cuando se borró → «Versión no encontrada». Además, su versión «hd/v1» en producción tenía duración 4 s (campo manual mal interpretado), lo que habría rechazado comentarios posteriores; se corrigió a 297,13 s vía PATCH.
 Cambios (respaldo en respaldos/2026-12-10_antes-duracion-auto/): se quitó el campo de duración del formulario de versión; al cargar el video, si la duración real difiere en más de 1 s, se guarda sola en la versión; si una versión ya no existe, el aviso lo explica y se recarga la lista de proyectos. Desplegado (versión e5c0430a).
 Lección: no borrar datos de prueba en producción mientras Carlo usa el mismo navegador; preferir la copia aislada local.
+
+### Reproductor propio con una sola línea de tiempo (10-12-2026)
+
+Respaldo: respaldos/2026-12-10_antes-reproductor/. El video ya no usa controles nativos: bajo el video hay una sola barra con play/pausa, reloj actual/duración, línea de tiempo con banderas (avance fluido con requestAnimationFrame y timeupdate), silencio y pantalla completa del conjunto video+barra. Clic en el video o barra espaciadora = play/pausa. Con el visor de Google (respaldo) se ocultan play/sonido/pantalla completa y la línea solo muestra banderas con tiempos manuales.
+Verificado en copia aislada (8777) con MP4 de muestra: sin controles nativos, 1 sola línea de tiempo, avanza durante la reproducción (44,7 % a los ~2 s de 5 s), pausa → 00:02 en el comentario, bandera guardada.
+
+Incidencia Drive (10-12-2026): con la clave, Google respondió 403 «Sorry… automated queries» a alt=media para ambos videos (HD_v2 y HD_v3) desde la red de Carlo, aunque los metadatos sí responden. Es la protección anti-automatización de Google para descargas de video grandes; no se intentó eludir (sin proxy). Por eso «hdd» cayó al visor de Google. Alternativa robusta: almacenar el video en almacenamiento propio (p. ej. Cloudflare R2) y reproducir desde allí; requiere decisión de Carlo (R2 pide medio de pago en Cloudflare aunque tenga capa gratuita).
