@@ -9,3 +9,4 @@ dist/
 respaldos/
 referencias/
 .openai/hosting.json
+.wrangler/

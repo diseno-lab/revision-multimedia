@@ -23,3 +23,15 @@ Con una clave de la API de Google Drive, al pegar el enlace de Drive de una vers
 4. Cada video debe estar compartido en Drive como **«Cualquier persona con el enlace» (lector)**. Si no lo está, el sistema vuelve al visor de Drive y lo avisa.
 
 Al alojar el Worker, configura `DRIVE_API_KEY` como secreto/variable del entorno. La clave se entrega al navegador (por eso debe ir restringida por sitio y API); no da acceso a archivos privados. Google aplica cuotas a la API.
+
+## Publicación (Cloudflare Workers + D1)
+
+En línea: https://revision-multimedia.diseno-lab.workers.dev (cuenta Cloudflare de Carlo, base D1 `revision-multimedia`, región ENAM). Configuración en `wrangler.toml`.
+
+Para publicar cambios:
+1. `node scripts/build.mjs` y `node scripts/validate.mjs`.
+2. `npx wrangler@4 deploy` (requiere `npx wrangler@4 login` en ese equipo).
+3. Si cambia el esquema, añade una migración nueva en `drizzle/` y aplica `npx wrangler@4 d1 migrations apply revision-multimedia --remote` antes de desplegar.
+
+Clave de Drive en producción: `npx wrangler@4 secret put DRIVE_API_KEY` (pega la clave cuando la pida). Respaldo de la base: `npx wrangler@4 d1 export revision-multimedia --remote --output respaldo.sql` (no subir el respaldo al repositorio).
+`scripts/registrar-subdominio.ps1` registró el subdominio workers.dev con la sesión de Wrangler; solo se necesitó una vez.
