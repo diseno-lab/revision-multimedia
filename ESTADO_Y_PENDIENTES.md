@@ -83,3 +83,10 @@ Respaldo: respaldos/2026-12-10_antes-reproductor/. El video ya no usa controles 
 Verificado en copia aislada (8777) con MP4 de muestra: sin controles nativos, 1 sola línea de tiempo, avanza durante la reproducción (44,7 % a los ~2 s de 5 s), pausa → 00:02 en el comentario, bandera guardada.
 
 Incidencia Drive (10-12-2026): con la clave, Google respondió 403 «Sorry… automated queries» a alt=media para ambos videos (HD_v2 y HD_v3) desde la red de Carlo, aunque los metadatos sí responden. Es la protección anti-automatización de Google para descargas de video grandes; no se intentó eludir (sin proxy). Por eso «hdd» cayó al visor de Google. Alternativa robusta: almacenar el video en almacenamiento propio (p. ej. Cloudflare R2) y reproducir desde allí; requiere decisión de Carlo (R2 pide medio de pago en Cloudflare aunque tenga capa gratuita).
+
+### Copia de videos de Drive a Cloudflare R2 (10-12-2026, en curso)
+
+Respaldo: respaldos/2026-12-10_antes-r2/ (código + d1-produccion.sql exportado de producción). Migración drizzle/0001_media.sql ya aplicada en D1 remota (columnas media_* y tabla import_parts; compatible con el código anterior).
+Funcionamiento: al abrir una versión de Drive, el navegador pide al Worker copiar el archivo en partes de 50 MB (POST /api/versions/:id/import/start|part|finish); el Worker descarga cada parte desde Drive API con la clave y la sube a R2 (multipart). Es reanudable: si se cierra la página, continúa desde las partes hechas. Al terminar, el video se reproduce desde /media/:id (rangos HTTP) con el reproductor propio. Mientras se copia se ve el visor de Google y una barra de progreso.
+Verificado: validate (3 partes de 110 MB simuladas, bloqueo de Google 503, rangos 206/416) y copia aislada con Drive simulado (copia → reproducción → pausa 00:02 → bandera).
+Pendiente: Carlo debe activar R2 en el panel de Cloudflare (requiere medio de pago). Luego: `wrangler r2 bucket create revision-multimedia-videos`, build y deploy (wrangler.toml ya tiene el binding VIDEOS).

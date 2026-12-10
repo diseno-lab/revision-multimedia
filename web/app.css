@@ -67,3 +67,12 @@ label,.quality-items b,.thread p,.comment-thread p,.review-tabs button,.project-
 .player-shell:fullscreen .media-container{flex:1;height:auto;border:0}
 .player-shell:fullscreen .timeline-wrap{border:0}
 @media (max-width:640px){.player-bar{flex-wrap:wrap}.player-bar .timeline-track{order:5;flex-basis:100%}}
+/* Copia de video a almacenamiento propio · 2026-12-10 */
+.import-box{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(80,200,255,.06)}
+.import-box strong{font-size:12px}
+.import-box small{font-size:11px;color:var(--muted)}
+.import-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.import-bar i{display:block;height:100%;background:var(--cyan);transition:width .4s}
+.import-box.error{border-color:#ff7380;background:rgba(255,115,128,.08)}
+.import-box button{justify-self:start;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.import-bar i{transition:none}}
