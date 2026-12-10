@@ -35,3 +35,8 @@ label,.quality-items b,.thread p,.comment-thread p,.review-tabs button,.project-
 .duration-button{min-height:0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--cyan);font-size:10px;cursor:pointer}
 .duration-button:hover:not(:disabled),.duration-button:focus-visible{border-color:var(--cyan);background:rgba(80,200,255,.08)}
 .duration-button:disabled{color:var(--muted);border-color:transparent;cursor:default}
+
+/* Interfaz simplificada · 2026-12-10 */
+.local-control,.milestone-bar,.drive-help{display:none!important}
+.media-notice:empty{display:none}
+#timeline-mode:empty{display:none}

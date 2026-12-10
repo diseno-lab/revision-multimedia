@@ -59,3 +59,8 @@ Repositorio publicado en https://github.com/diseno-lab/revision-multimedia (púb
 
 Carlo autorizó publicar. Cuenta Cloudflare de Carlo; subdominio workers.dev `diseno-lab` registrado; base D1 `revision-multimedia` (id 1bf3fd49-46ce-483e-a139-51d0ed82beaf) con migración 0000 aplicada; Worker desplegado en https://revision-multimedia.diseno-lab.workers.dev (versión 7e89d352). La base en línea empieza vacía: los proyectos locales (hd, hunter douglas) no se migraron. DRIVE_API_KEY aún no configurada en producción (sin ella se usa el visor de Drive). Acceso libre: cualquiera con el enlace lee y escribe.
 Prueba en línea (10-12-2026): página 200, /api/config responde, se creó proyecto/versión/comentario en 00:28, el cambio de duración a 00:20 fue rechazado como corresponde y la consulta devolvió los datos. Datos de prueba borrados con wrangler d1 execute; la base en línea quedó vacía. No se probó la interfaz completa en navegador en producción ni con varios usuarios.
+
+### Línea de tiempo simplificada (10-12-2026, pedido de Carlo)
+
+Respaldo: respaldos/2026-12-10_antes-simplificar/. Se retiraron la barra «Hito», el aviso «¿El video no aparece?» y el control de copia local (oculto). Con reproductor nativo (Drive vía API o URL directa): la duración se lee del archivo; al pausar, el tiempo se captura solo, aparece la marca en preparación y se enfoca el comentario; al reanudar sin texto se descarta. Al enviar queda la bandera. Con visor de Google (sin clave o si falla) se escribe mm:ss.
+Verificado en copia aislada (8777) con video MP4 público de muestra: duración 00:05 detectada, pausa en 00:03 → campo 00:03 y foco en el comentario → bandera guardada; sin aviso de Drive. Con Drive real depende de DRIVE_API_KEY (pendiente).
