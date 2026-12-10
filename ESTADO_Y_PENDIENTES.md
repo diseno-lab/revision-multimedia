@@ -70,3 +70,9 @@ Verificado en copia aislada (8777) con video MP4 público de muestra: duración 
 Clave de API «Revision multimedia - Drive» creada en el proyecto de Google Cloud existente de Carlo (Default Gemini Project; límite de proyectos alcanzado), restringida a Google Drive API y a los sitios https://revision-multimedia.diseno-lab.workers.dev/* y http://localhost:8776/*. Carlo la pegó como secreto DRIVE_API_KEY en Cloudflare (no está en el repositorio).
 Verificado en producción con el video real de Carlo (HD_v2.mp4, 761 MB, 1920×1080): reproductor «VIDEO DE DRIVE», duración 04:57 detectada, pausa en 00:28 → tiempo 00:28 y foco en el comentario → bandera guardada. Proyecto de prueba borrado; el proyecto «hd» que Carlo creó en línea se conservó.
 Para el servidor local falta copiar la clave a .env (opcional).
+
+### Corrección: duración automática y versión eliminada (10-12-2026)
+
+Incidente: Carlo comentó en el proyecto de prueba de Claude justo cuando se borró → «Versión no encontrada». Además, su versión «hd/v1» en producción tenía duración 4 s (campo manual mal interpretado), lo que habría rechazado comentarios posteriores; se corrigió a 297,13 s vía PATCH.
+Cambios (respaldo en respaldos/2026-12-10_antes-duracion-auto/): se quitó el campo de duración del formulario de versión; al cargar el video, si la duración real difiere en más de 1 s, se guarda sola en la versión; si una versión ya no existe, el aviso lo explica y se recarga la lista de proyectos. Desplegado (versión e5c0430a).
+Lección: no borrar datos de prueba en producción mientras Carlo usa el mismo navegador; preferir la copia aislada local.
