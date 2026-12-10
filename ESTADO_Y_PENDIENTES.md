@@ -64,3 +64,9 @@ Prueba en línea (10-12-2026): página 200, /api/config responde, se creó proye
 
 Respaldo: respaldos/2026-12-10_antes-simplificar/. Se retiraron la barra «Hito», el aviso «¿El video no aparece?» y el control de copia local (oculto). Con reproductor nativo (Drive vía API o URL directa): la duración se lee del archivo; al pausar, el tiempo se captura solo, aparece la marca en preparación y se enfoca el comentario; al reanudar sin texto se descarta. Al enviar queda la bandera. Con visor de Google (sin clave o si falla) se escribe mm:ss.
 Verificado en copia aislada (8777) con video MP4 público de muestra: duración 00:05 detectada, pausa en 00:03 → campo 00:03 y foco en el comentario → bandera guardada; sin aviso de Drive. Con Drive real depende de DRIVE_API_KEY (pendiente).
+
+### Drive con tiempo automático en producción (10-12-2026)
+
+Clave de API «Revision multimedia - Drive» creada en el proyecto de Google Cloud existente de Carlo (Default Gemini Project; límite de proyectos alcanzado), restringida a Google Drive API y a los sitios https://revision-multimedia.diseno-lab.workers.dev/* y http://localhost:8776/*. Carlo la pegó como secreto DRIVE_API_KEY en Cloudflare (no está en el repositorio).
+Verificado en producción con el video real de Carlo (HD_v2.mp4, 761 MB, 1920×1080): reproductor «VIDEO DE DRIVE», duración 04:57 detectada, pausa en 00:28 → tiempo 00:28 y foco en el comentario → bandera guardada. Proyecto de prueba borrado; el proyecto «hd» que Carlo creó en línea se conservó.
+Para el servidor local falta copiar la clave a .env (opcional).
