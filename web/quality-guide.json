@@ -1,0 +1,403 @@
+{
+  "title": "Guía de flujos de trabajo multimedia",
+  "version": "v02",
+  "status": "Estándar propuesto · para revisión del equipo",
+  "objective": "Que el 100% de los entregables pase por controles de calidad antes de salir, para prevenir errores técnicos.",
+  "roles": [
+    {
+      "id": "jp",
+      "name": "Casandra Mangot",
+      "role": "Jefatura de proyectos",
+      "mission": "Coordinar alcance, plazos, responsables y validaciones. Autorizar la liberación y entregar al cliente.",
+      "duties": [
+        "Definir especificaciones y criterios de aceptación en el inicio.",
+        "Asegurar que el guion se valide antes de producir.",
+        "Resolver bloqueos, cambios de alcance y prioridades.",
+        "Confirmar cierre de observaciones y autorizar la versión final."
+      ],
+      "evidence": "Brief, acuerdos, historial de cambios y aprobación final."
+    },
+    {
+      "id": "di",
+      "name": "Nelson Velásquez",
+      "role": "Diseño instruccional",
+      "mission": "Asegurar que el contenido, el guion y la experiencia de aprendizaje sean correctos y coherentes.",
+      "duties": [
+        "Revisar contenidos y faltantes.",
+        "Preparar y mantener el guion aprobado.",
+        "Comprobar objetivos, secuencia, consignas, respuestas y retroalimentación.",
+        "Validar que los ajustes no alteren el sentido del contenido."
+      ],
+      "evidence": "Guion validado, revisión de contenido y registro de observaciones."
+    },
+    {
+      "id": "dm1",
+      "name": "Carlo Gutiérrez",
+      "role": "Diseño multimedia",
+      "mission": "Producir el recurso, controlar sus archivos y comprobar su funcionamiento técnico.",
+      "duties": [
+        "Preparar proyecto, recursos y versiones con nombres consistentes.",
+        "Producir y realizar autocontrol antes de enviar a revisión.",
+        "Corregir observaciones y repetir las pruebas afectadas.",
+        "Revisar técnicamente recursos de otro autor cuando sea asignado."
+      ],
+      "evidence": "Proyecto editable, exportaciones, checklist y pruebas."
+    },
+    {
+      "id": "dm2",
+      "name": "Javier Maurer",
+      "role": "Diseño multimedia",
+      "mission": "Producir y revisar recursos multimedia con los mismos criterios y controles de calidad.",
+      "duties": [
+        "Confirmar especificaciones antes de producir.",
+        "Comprobar imagen, audio, textos, navegación y exportación.",
+        "Realizar revisión cruzada cuando no sea autor del entregable.",
+        "Documentar correcciones y mantener la versión de entrega."
+      ],
+      "evidence": "Proyecto editable, exportaciones, checklist y pruebas."
+    }
+  ],
+  "stages": [
+    {
+      "id": "preparar",
+      "title": "Preparar la producción",
+      "short": "Preparar",
+      "icon": "box",
+      "entry": "Guion validado por el cliente y alcance acordado.",
+      "tasks": [
+        [
+          "jp",
+          "Confirma producto, alcance, responsables, plazo y criterios de aceptación."
+        ],
+        [
+          "di",
+          "Entrega el guion vigente y resuelve dudas de contenido."
+        ],
+        [
+          "dm",
+          "Verifica recursos, estructura de carpetas, nombres de versión y configuración del proyecto."
+        ]
+      ],
+      "output": "Ficha técnica y proyecto listo para producir.",
+      "gate": "No iniciar con material crítico pendiente o un guion sin validación.",
+      "proof": "Brief técnico, guion versionado e inventario de recursos."
+    },
+    {
+      "id": "producir",
+      "title": "Producir con el guion validado",
+      "short": "Producir",
+      "icon": "video",
+      "entry": "Ficha técnica y recursos verificados.",
+      "tasks": [
+        [
+          "dm",
+          "Desarrolla el recurso y conserva el archivo editable. Realiza autocontrol mientras produce."
+        ],
+        [
+          "di",
+          "Aclara contenidos, actividades, lenguaje y secuencia."
+        ],
+        [
+          "jp",
+          "Gestiona bloqueos y cambios; evita que un ajuste de alcance quede sin registrar."
+        ]
+      ],
+      "output": "Primera versión completa para revisar.",
+      "gate": "No enviar a revisión una exportación parcial como si fuera final.",
+      "proof": "Editable, exportación identificada y notas de producción."
+    },
+    {
+      "id": "tecnica",
+      "title": "Revisar técnicamente",
+      "short": "Prueba técnica",
+      "icon": "code",
+      "entry": "Exportación completa y versión identificada.",
+      "tasks": [
+        [
+          "dm",
+          "Prueba el archivo exportado en el entorno acordado; no basta con verlo dentro del editor."
+        ],
+        [
+          "dm",
+          "Revisa imagen, audio, textos, interacciones y enlaces según el producto."
+        ],
+        [
+          "jp",
+          "Confirma el entorno de prueba y las condiciones reales de entrega."
+        ]
+      ],
+      "output": "Registro de pruebas técnicas y fallos encontrados.",
+      "gate": "Todo fallo que impida usar, completar o entender el recurso debe corregirse.",
+      "proof": "Checklist técnico, capturas o evidencia de prueba e incidencias."
+    },
+    {
+      "id": "cruzada",
+      "title": "Realizar revisión cruzada",
+      "short": "Revisión cruzada",
+      "icon": "people",
+      "entry": "Versión autocontrolada y comprobación técnica registrada.",
+      "tasks": [
+        [
+          "otro",
+          "Otro integrante multimedia revisa con una mirada distinta; se registra quién es autor y quién revisa."
+        ],
+        [
+          "di",
+          "Contrasta contenido, instrucciones y coherencia con el guion aprobado."
+        ],
+        [
+          "jp",
+          "Consolida observaciones y decide qué ajustes requieren validación del cliente."
+        ]
+      ],
+      "output": "Lista única de observaciones, responsables y prioridad.",
+      "gate": "La autorrevisión no reemplaza la revisión de otra persona.",
+      "proof": "Registro de observaciones con estado y responsable."
+    },
+    {
+      "id": "corregir",
+      "title": "Corregir y volver a comprobar",
+      "short": "Corregir",
+      "icon": "check",
+      "entry": "Observaciones consolidadas y priorizadas.",
+      "tasks": [
+        [
+          "dm",
+          "Aplica correcciones sobre el editable correcto e incrementa la versión."
+        ],
+        [
+          "otro",
+          "Verifica el cierre de los fallos y repite las pruebas afectadas."
+        ],
+        [
+          "di",
+          "Revisa nuevamente el contenido o actividad que cambió."
+        ]
+      ],
+      "output": "Versión candidata sin incidencias críticas o mayores abiertas.",
+      "gate": "Una corrección no se considera cerrada hasta comprobar el resultado exportado.",
+      "proof": "Historial de cambios y pruebas de regresión."
+    },
+    {
+      "id": "liberar",
+      "title": "Validar, empaquetar y entregar",
+      "short": "Liberar",
+      "icon": "box",
+      "entry": "Checklist completado con evidencia y revisión cruzada terminada.",
+      "tasks": [
+        [
+          "jp",
+          "Valida la entrega final y confirma la versión que se libera al cliente."
+        ],
+        [
+          "dm",
+          "Entrega exportación y archivos acordados, comprueba el paquete final y conserva respaldo."
+        ],
+        [
+          "di",
+          "Confirma que la versión final mantiene el contenido validado."
+        ]
+      ],
+      "output": "Entregable final identificado, aprobado y respaldado.",
+      "gate": "No liberar con incidencias críticas o mayores abiertas, evidencia faltante o sin autorización de jefatura.",
+      "proof": "Aprobación final, paquete de entrega e inventario de archivos."
+    }
+  ],
+  "products": [
+    {
+      "id": "elearning",
+      "name": "Cursos e-learning",
+      "icon": "screen",
+      "brief": "Experiencia interactiva completa, probada en el entorno de destino.",
+      "spec": "Formato de publicación, versión SCORM si aplica, LMS de destino, navegadores, dispositivos, resolución de recursos y reglas de avance/evaluación.",
+      "production": "Construir pantallas, recursos, interacciones, navegación y evaluación de acuerdo con el guion; comprobar estados y seguimiento cuando corresponda.",
+      "test": "Recorrer el curso exportado de inicio a fin; probar botones, pop-ups, actividades, evaluación, avance, audio y subtítulos. Si se entrega SCORM, probar carga, cierre y reanudación en el LMS acordado.",
+      "delivery": "Paquete publicado y editable/recursos según alcance; registrar entorno y versión probados.",
+      "checks": [
+        [
+          "Interfaz y navegación",
+          "La experiencia debe ser lúdica e intuitiva."
+        ],
+        [
+          "Botones interactivos",
+          "Todo botón debe tener un indicador de interactividad."
+        ],
+        [
+          "Entrada de elementos",
+          "Los elementos deben aparecer en el momento adecuado."
+        ],
+        [
+          "Quiz con feedback",
+          "Cada pregunta debe ofrecer retroalimentación."
+        ],
+        [
+          "Finalización del curso",
+          "Incluir botón final para completar el curso y cerrar la ventana."
+        ]
+      ]
+    },
+    {
+      "id": "video",
+      "name": "Videos",
+      "icon": "video",
+      "brief": "Pieza audiovisual coherente con el guion, con imagen y audio revisados de principio a fin.",
+      "spec": "Duración, resolución, relación de aspecto, fps, códec/contenedor, audio, subtítulos, destino y versiones requeridas.",
+      "production": "Organizar material, seleccionar tomas, montar, integrar audio, gráfica y subtítulos; conservar editables y dependencias.",
+      "test": "Ver y escuchar el archivo exportado completo; comprobar cortes, negros no intencionales, sincronía, rótulos, subtítulos y reproducción en el destino.",
+      "delivery": "Máster y versiones acordadas, subtítulos si corresponden y editable según alcance.",
+      "checks": [
+        [
+          "Transiciones y pausas",
+          "Comprobar un ritmo adecuado."
+        ],
+        [
+          "Ortografía en video y subtítulos",
+          "Revisar textos en pantalla y subtitulación."
+        ],
+        [
+          "Iconografía e imágenes",
+          "Alinear los recursos con el guion validado."
+        ],
+        [
+          "Formato 1920 × 1080",
+          "Verificar resolución de exportación Full HD."
+        ]
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "Motion graphics",
+      "icon": "spark",
+      "brief": "Datos y conceptos animados con claridad y sin fallos de composición o render.",
+      "spec": "Guion técnico/storyboard, estilo gráfico, resolución, fps, duración, audio, formato y transparencia si aplica.",
+      "production": "Animar composiciones, textos y personajes; controlar jerarquía, ritmo, tiempos de lectura y dependencias.",
+      "test": "Revisar el render completo y los fotogramas de transiciones; comprobar capas, tipografías, vínculos, legibilidad y sincronía.",
+      "delivery": "Render final, variantes y proyecto con dependencias según alcance.",
+      "checks": [
+        [
+          "Transiciones y pausas",
+          "Comprobar un ritmo adecuado."
+        ],
+        [
+          "Ortografía en video y subtítulos",
+          "Revisar textos en pantalla y subtitulación."
+        ],
+        [
+          "Iconografía e imágenes",
+          "Alinear los recursos con el guion validado."
+        ],
+        [
+          "Formato 1920 × 1080",
+          "Verificar resolución de exportación Full HD."
+        ]
+      ]
+    },
+    {
+      "id": "ted",
+      "name": "Charlas TED",
+      "icon": "people",
+      "brief": "Exposición clara, apoyada por una grabación y postproducción consistentes.",
+      "spec": "Guion/pauta validada, expositor, permisos de uso, puesta en escena, audio, iluminación, apoyos visuales, duración y formato.",
+      "production": "Preparar al expositor, probar cámara y audio, grabar tomas de seguridad y editar manteniendo el sentido del mensaje.",
+      "test": "Escuchar y ver la charla completa; verificar continuidad, comprensión, sincronía, identificación del expositor, apoyos y subtítulos.",
+      "delivery": "Charla final y versiones acordadas, con respaldos de material y proyecto según alcance.",
+      "checks": [
+        [
+          "Transiciones y pausas",
+          "Comprobar un ritmo adecuado."
+        ],
+        [
+          "Ortografía en video y subtítulos",
+          "Revisar textos en pantalla y subtitulación."
+        ],
+        [
+          "Iconografía e imágenes",
+          "Alinear los recursos con el guion validado."
+        ],
+        [
+          "Formato 1920 × 1080",
+          "Verificar resolución de exportación Full HD."
+        ]
+      ]
+    },
+    {
+      "id": "otros",
+      "name": "Otros multimedia",
+      "icon": "layers",
+      "brief": "Ruta adaptable para podcast, avatares, recursos gráficos y nuevas piezas.",
+      "spec": "Precisar el producto, uso, audiencia, plataforma, archivos, dimensiones/duración, audio y requisitos propios antes de producir.",
+      "production": "Definir las tareas específicas y usar la herramienta adecuada; conservar fuentes, versiones y recursos.",
+      "test": "Adaptar la lista de control al producto y probar el recurso final en su contexto de uso. No liberar usando criterios incompletos.",
+      "delivery": "Formatos y archivos definidos en el brief; lista de control específica adjunta.",
+      "checks": []
+    },
+    {
+      "id": "terreno",
+      "name": "Grabación en terreno",
+      "checks": [
+        [
+          "Imágenes estables",
+          "Utilizar movimientos suaves."
+        ],
+        [
+          "Iluminación y ángulos",
+          "Asegurar buena iluminación desde los ángulos de cámara."
+        ],
+        [
+          "Resolución de captura",
+          "Mínimo 1920; considerar 4K cuando corresponda."
+        ],
+        [
+          "Video horizontal",
+          "Usar orientación horizontal para videos tradicionales."
+        ],
+        [
+          "Vertical para RRSS",
+          "Usar orientación vertical en entregables de redes sociales."
+        ],
+        [
+          "Emociones de los participantes",
+          "Capturar conversación, sonrisas y expresiones."
+        ],
+        [
+          "Testimonios",
+          "Buena iluminación, encuadre de medio cuerpo y lugar con bajo ruido ambiente."
+        ]
+      ]
+    }
+  ],
+  "basechecks": [
+    [
+      "Uso de la marca",
+      "Comprobar logos, colores y composiciones."
+    ],
+    [
+      "Composición armónica",
+      "Evitar saturación de información y desorden visual."
+    ],
+    [
+      "Alineamiento entre guion y material",
+      "El material debe corresponder al guion validado por el cliente."
+    ],
+    [
+      "Atención a la ortografía",
+      "Revisar todos los textos y nombres propios."
+    ],
+    [
+      "Cortinas alineadas con la marca",
+      "Respetar la marca del cliente y Gestión Global Capacita."
+    ],
+    [
+      "Extensión adecuada",
+      "Si el material es muy extenso, dividirlo en partes."
+    ],
+    [
+      "Volúmenes equilibrados",
+      "Comprobar el balance entre voz, música y efectos."
+    ],
+    [
+      "Contraste de la marca",
+      "La marca debe conservar legibilidad sobre distintos fondos."
+    ]
+  ]
+}

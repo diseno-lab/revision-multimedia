@@ -1,0 +1,1 @@
+Revisión de proyectos multimedia. Identidad azul y cian de la guía. Visor a la izquierda, conversación a la derecha, marcadores temporales, versiones y checklist. Persistencia servidor. Acceso libre por solicitud de Carlo; perfil y nombre declarados, sin autenticación. Drive conserva sus permisos; tiempo manual en visor externo.

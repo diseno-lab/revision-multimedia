@@ -1,0 +1,11 @@
+.local/
+respaldo-local/
+node_modules/
+*.sqlite*
+.env*
+!.env.example
+dist/
+
+respaldos/
+referencias/
+.openai/hosting.json
