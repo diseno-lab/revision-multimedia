@@ -53,4 +53,4 @@ No registra quién cambió la duración (no hay columna de historial para ello).
 
 Respaldo previo: respaldos/2026-12-10_antes-drive-api/. Si existe DRIVE_API_KEY (variable de entorno o .env, nunca en el repositorio), las versiones de Drive se reproducen en <video> con https://www.googleapis.com/drive/v3/files/ID?alt=media&key=…; si falla (archivo no público, cuota, clave), vuelve al iframe de Drive con aviso. GET /api/config entrega la clave validada por formato. Referrer-Policy pasó de no-referrer a strict-origin para que funcione la restricción de la clave por sitio (solo se envía el origen).
 Verificado: validate (config con y sin clave, clave con formato inválido descartada), sin clave la app sigue usando el visor de Drive. NO verificado todavía: reproducción real con una clave y el video de Carlo; archivos grandes; cuotas.
-Repositorio Git local inicializado (rama main). Excluidos: .local, respaldo-local, respaldos, referencias, dist, .env.
+Repositorio publicado en https://github.com/diseno-lab/revision-multimedia (público, rama main, primer commit a236c6c). Excluidos: .local, respaldo-local, respaldos, referencias, dist, .env.
