@@ -11,6 +11,7 @@ database_name = "revision-multimedia"
 database_id = "1bf3fd49-46ce-483e-a139-51d0ed82beaf"
 migrations_dir = "drizzle"
 
-[[r2_buckets]]
-binding = "VIDEOS"
-bucket_name = "revision-multimedia-videos"
+# Opcional (requiere activar R2 con medio de pago):
+# [[r2_buckets]]
+# binding = "VIDEOS"
+# bucket_name = "revision-multimedia-videos"

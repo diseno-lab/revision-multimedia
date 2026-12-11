@@ -90,3 +90,10 @@ Respaldo: respaldos/2026-12-10_antes-r2/ (código + d1-produccion.sql exportado 
 Funcionamiento: al abrir una versión de Drive, el navegador pide al Worker copiar el archivo en partes de 50 MB (POST /api/versions/:id/import/start|part|finish); el Worker descarga cada parte desde Drive API con la clave y la sube a R2 (multipart). Es reanudable: si se cierra la página, continúa desde las partes hechas. Al terminar, el video se reproduce desde /media/:id (rangos HTTP) con el reproductor propio. Mientras se copia se ve el visor de Google y una barra de progreso.
 Verificado: validate (3 partes de 110 MB simuladas, bloqueo de Google 503, rangos 206/416) y copia aislada con Drive simulado (copia → reproducción → pausa 00:02 → bandera).
 Pendiente: Carlo debe activar R2 en el panel de Cloudflare (requiere medio de pago). Luego: `wrangler r2 bucket create revision-multimedia-videos`, build y deploy (wrangler.toml ya tiene el binding VIDEOS).
+
+### Decisión: opción gratuita sin R2 (10-12-2026)
+
+Carlo no quiere pagar nada, así que R2 queda desactivado: el binding de wrangler.toml está comentado y el código de copia solo se activa si algún día se enlaza VIDEOS. La migración 0001 sigue aplicada y no molesta.
+Ahora el Worker transmite el video directo desde Drive: /media/:id pide a Drive API, desde Cloudflare, solo el tramo que solicita el navegador (cabecera Range) y lo reenvía. Solo funciona para versiones de Drive registradas, así que no es un proxy abierto. No guarda copias. Respaldo: respaldos/2026-12-10_antes-proxy/.
+Verificado en producción (Version 5cbb52d2): hd y hdd responden 206 video/mp4 en ~0,9 s; en el navegador, hdd se reproduce en el reproductor propio, duración 04:57 detectada (y guardada), pausa → tiempo en el comentario, salto a 02:46 con carga correcta. Si Drive falla, queda el visor de Google.
+Límites del plan gratuito de Workers: 100.000 solicitudes al día, de sobra para el equipo. Google podría limitar también estas descargas si el uso crece mucho; no observado.
